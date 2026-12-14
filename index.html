@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth max-w-full overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПРЯНОЙ БАР (Spicy bar) — Вишнёвые настойки, живой звук и стендап в Казани</title>
+  <meta name="description" content="Пряной бар в историческом центре Казани (ул. Университетская, 7/80). Фирменные вишнёвые настойки, классические коктейли, барная кухня, стендап и живая музыка. Рейтинг 5.0 на Яндекс Картах." />
+
+  <!-- Резервные шрифты с кириллицей (Cormorant Infant + Onest) на случай отсутствия локальных .woff2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['EditorialSerif', 'Cormorant Infant', 'Georgia', 'serif'],
+            sans: ['GroteskSans', 'Onest', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            wine: {
+              bg: '#24090E',
+              card: '#300E14',
+              cream: '#F4ECE1',
+              accent: '#9E2A2B',
+            },
+            linen: {
+              bg: '#FAF7F2',
+              card: '#F2EDE4',
+              ink: '#1E0B0E',
+            },
+            lemon: {
+              bg: '#E6DF8A',
+            }
+          },
+          transitionTimingFunction: {
+            'editorial': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Локальные кастомные шрифты из ./fonts/ с бесшовным фолбэком */
+    @font-face {
+      font-family: 'EditorialSerif';
+      src: url('./fonts/editorial-serif.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'GroteskSans';
+      src: url('./fonts/grotesk-sans.woff2') format('woff2');
+      font-weight: 300 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'GroteskSans', 'Onest', -apple-system, sans-serif;
+      background-color: #FAF7F2;
+      color: #1E0B0E;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-editorial {
+      font-family: 'EditorialSerif', 'Cormorant Infant', Georgia, serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .editorial-ease {
+      transition: all 360ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Компенсация высоты фиксированной шапки при якорной навигации */
+    section[id] {
+      scroll-margin-top: 68px;
+    }
+    @media (min-width: 1024px) {
+      section[id] {
+        scroll-margin-top: 80px;
+      }
+    }
+
+    /* Встроенные горизонтальные фото-капсулы внутри редакционной цитаты */
+    .quote-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 138px;
+      height: 62px;
+      border-radius: 999px;
+      vertical-align: -16px;
+      margin: 4px 6px;
+      border: 1.5px solid rgba(244, 236, 225, 0.48);
+      background-color: #300E14;
+      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), border-color 360ms ease;
+    }
+    .quote-pill:hover {
+      border-color: #E6DF8A;
+    }
+    .quote-pill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(1.12) contrast(1.06);
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .quote-pill:hover img {
+      transform: scale(1.08);
+    }
+    @media (min-width: 640px) {
+      .quote-pill {
+        width: 176px;
+        height: 76px;
+        vertical-align: -20px;
+        margin: 0 8px 0 10px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .quote-pill {
+        width: 224px;
+        height: 94px;
+        vertical-align: -25px;
+        margin: 0 10px 0 12px;
+      }
+    }
+
+    /* Сетка строк блока «Афиша» */
+    .event-row-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .event-row-btn {
+      margin-top: 8px;
+    }
+    @media (min-width: 901px) {
+      .event-row-grid {
+        display: grid;
+        grid-template-columns: 160px 1fr 240px 220px;
+        align-items: center;
+        gap: 24px;
+      }
+      .event-row-btn {
+        margin-top: 0;
+        justify-self: end;
+      }
+    }
+
+    /* Типографическая заглушка при отсутствии локального файла в ./images/ */
+    .img-fallback-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background-color: #2B0B11;
+      color: rgba(244, 236, 225, 0.72);
+      border: 1px dashed rgba(244, 236, 225, 0.24);
+      font-family: 'GroteskSans', 'Onest', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .img-fallback-box--light {
+      background-color: #EFE9DF;
+      color: rgba(30, 11, 14, 0.65);
+      border-color: rgba(30, 11, 14, 0.2);
+    }
+
+    /* Обрезка нижнего промо-баннера Яндекс Карт внутри контейнера */
+    .yandex-map-crop {
+      height: calc(100% + 48px);
+      margin-bottom: -48px;
+    }
+
+    /* Монументальная надпись в футере строго в одну строку без выхода за края экрана */
+    .footer-wordmark {
+      font-family: 'EditorialSerif', 'Cormorant Infant', Georgia, serif;
+      font-size: clamp(2.4rem, 12.2vw, 13rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#9E2A2B] selection:text-[#F4ECE1]">
+
+  <!-- =====================================================================
+       БЛОК 0. ШАПКА (STICKY HEADER) И ПОЛНОЭКРАННОЕ МОБИЛЬНОЕ МЕНЮ
+  ===================================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#1E0B0E]/[0.12] text-[#1E0B0E]">
+    <div class="max-w-[1380px] mx-auto px-3 sm:px-8 h-16 lg:h-20 grid grid-cols-2 md:grid-cols-3 items-center gap-1.5 sm:gap-2">
+      
+      <!-- Левая колонка: Навигация на десктопе / Логотип на мобильном -->
+      <div class="flex items-center min-w-0">
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[11px] uppercase tracking-[0.08em] font-medium text-[#1E0B0E]/80">
+          <a href="#menu" onclick="filterMenuAndScroll('all')" class="hover:text-[#9E2A2B] transition-colors">Барная карта</a>
+          <a href="#menu" onclick="filterMenuAndScroll('food')" class="hover:text-[#9E2A2B] transition-colors">Кухня</a>
+          <a href="#events" class="hover:text-[#9E2A2B] transition-colors">Афиша</a>
+          <a href="#about" class="hover:text-[#9E2A2B] transition-colors">О баре</a>
+        </nav>
+
+        <!-- Мобильный логотип (< 768px) -->
+        <a href="#top" class="md:hidden font-editorial text-lg sm:text-2xl font-semibold tracking-[0.03em] uppercase text-[#1E0B0E] whitespace-nowrap">
+          ПРЯНОЙ БАР
+        </a>
+      </div>
+
+      <!-- Центральная колонка: Логотип на десктопе -->
+      <div class="hidden md:flex justify-center">
+        <a href="#top" class="font-editorial text-2xl lg:text-[28px] font-semibold tracking-[0.06em] uppercase text-[#1E0B0E] whitespace-nowrap">
+          ПРЯНОЙ БАР
+        </a>
+      </div>
+
+      <!-- Правая колонка: Бейдж Яндекс Карт, адрес и кнопка бронирования -->
+      <div class="flex items-center justify-end gap-1.5 sm:gap-3 md:gap-5 shrink-0">
+        <a
+          href="https://yandex.ru/maps/org/pryany_bar/177111975770/?ll=49.119736%2C55.787604&z=17"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 border border-[#1E0B0E]/15 hover:border-[#9E2A2B] rounded-[2px] text-[11px] leading-none uppercase tracking-[0.06em] text-[#1E0B0E] editorial-ease whitespace-nowrap"
+          title="Открыть карточку Пряного бара на Яндекс Картах"
+        >
+          <span class="text-[#9E2A2B]">★</span>
+          <span class="tabular-nums font-semibold">5.0 Яндекс</span>
+        </a>
+
+        <a href="#contacts" class="hidden lg:inline-flex items-center text-[11px] leading-none uppercase tracking-[0.08em] text-[#1E0B0E]/65 hover:text-[#1E0B0E] transition-colors whitespace-nowrap">
+          Университетская, 7/80
+        </a>
+
+        <!-- Мобильная кнопка Меню (< 768px) -->
+        <button
+          type="button"
+          onclick="toggleMobileDrawer(true)"
+          style="padding: 8px 12px; font-size: 11px; line-height: 1;"
+          class="md:hidden border border-[#1E0B0E]/25 uppercase tracking-[0.08em] font-medium text-[#1E0B0E] rounded-[2px] cursor-pointer whitespace-nowrap"
+        >
+          Меню
+        </button>
+
+        <!-- Кнопка бронирования (компактная на мобильном, выровненная по оси на десктопе) -->
+        <button
+          type="button"
+          onclick="openBookingModal('Вечерний отдых в Пряном баре')"
+          class="px-3 py-2 md:px-5 md:py-[13px] bg-[#24090E] hover:bg-[#9E2A2B] text-[#F4ECE1] text-[11px] leading-none uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease cursor-pointer whitespace-nowrap"
+        >
+          <span class="md:hidden">Бронь</span>
+          <span class="hidden md:inline">Забронировать стол</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Полноэкранное мобильное меню навигации (с жёсткой блокировкой скролла фона) -->
+  <div
+    id="mobile-nav-drawer"
+    class="fixed inset-0 z-50 hidden flex-col justify-between bg-[#24090E] text-[#F4ECE1] p-5 sm:p-8 overflow-y-auto overscroll-contain"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Навигация по сайту"
+  >
+    <div class="flex items-center justify-between pb-5 border-b border-[#F4ECE1]/[0.14]">
+      <span class="font-editorial text-2xl font-semibold tracking-[0.06em] uppercase">ПРЯНОЙ БАР</span>
+      <button
+        type="button"
+        onclick="toggleMobileDrawer(false)"
+        class="px-3 py-1.5 border border-[#F4ECE1]/25 text-[11px] uppercase tracking-[0.08em] text-[#F4ECE1] rounded-[2px] cursor-pointer"
+      >
+        Закрыть
+      </button>
+    </div>
+
+    <nav class="py-8 flex flex-col space-y-5">
+      <a href="#menu" onclick="mobileNavigate('menu', 'all')" class="font-editorial text-4xl hover:italic transition-all">Барная карта</a>
+      <a href="#menu" onclick="mobileNavigate('menu', 'food')" class="font-editorial text-4xl hover:italic transition-all">Барная кухня</a>
+      <a href="#events" onclick="mobileNavigate('events')" class="font-editorial text-4xl hover:italic transition-all">Афиша и стендап</a>
+      <a href="#about" onclick="mobileNavigate('about')" class="font-editorial text-4xl hover:italic transition-all">О баре и отзывы</a>
+      <a href="#contacts" onclick="mobileNavigate('contacts')" class="font-editorial text-4xl hover:italic transition-all">Адрес и карта</a>
+    </nav>
+
+    <div class="pt-6 border-t border-[#F4ECE1]/[0.14] space-y-4">
+      <div class="flex items-center justify-between text-xs text-[#F4ECE1]/70">
+        <span>Казань, ул. Университетская, 7/80</span>
+        <a href="tel:+79673718810" class="tabular-nums text-[#F4ECE1] font-medium">+7 (967) 371-88-10</a>
+      </div>
+      <button
+        type="button"
+        onclick="toggleMobileDrawer(false); openBookingModal('Вечерний отдых в Пряном баре');"
+        class="w-full py-3.5 bg-[#9E2A2B] text-[#F4ECE1] text-xs uppercase tracking-[0.08em] font-medium rounded-[2px] cursor-pointer"
+      >
+        Забронировать стол
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       БЛОК 1. ПЕРВЫЙ ЭКРАН (HERO — ЖУРНАЛЬНАЯ ПОДАЧА)
+  ===================================================================== -->
+  <section id="top" class="bg-[#FAF7F2] text-[#1E0B0E] pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 lg:pb-28 border-b border-[#1E0B0E]/[0.12]">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Левая колонка (7 колонок): Редакционная типографика -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-[#9E2A2B] font-medium">
+            <span>УНИВЕРСИТЕТСКАЯ, 7/80</span>
+            <span>·</span>
+            <span>ЦЕНТР КАЗАНИ</span>
+            <span>·</span>
+            <span>ПЛОЩАДЬ ТУКАЯ</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[66px] leading-[1.03] tracking-[-0.015em] font-normal text-[#1E0B0E]">
+            Культовые <em class="italic text-[#9E2A2B]">вишнёвые настойки</em>, живой звук и стендап в сердце старой Казани
+          </h1>
+
+          <p class="text-sm sm:text-lg text-[#1E0B0E]/75 font-light max-w-xl leading-relaxed">
+            Камерный бар с черно-красным интерьером, историей здания и гостеприимством, куда заходят на один бокал, а остаются до закрытия.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <button
+              type="button"
+              onclick="openBookingModal('Вечерний отдых в Пряном баре')"
+              class="px-7 py-4 bg-[#24090E] hover:bg-[#9E2A2B] text-[#F4ECE1] text-xs uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease cursor-pointer text-center"
+            >
+              Забронировать стол
+            </button>
+            <a
+              href="#menu"
+              class="px-7 py-4 bg-transparent border border-[#1E0B0E]/25 hover:border-[#1E0B0E] text-[#1E0B0E] text-xs uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease text-center"
+            >
+              Смотреть барную карту
+            </a>
+          </div>
+
+          <!-- Короткая справочная строка под кнопками -->
+          <div class="pt-6 border-t border-[#1E0B0E]/[0.12] grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/55 mb-0.5">Режим работы</span>
+              <span class="font-medium tabular-nums">Ежедневно до 01:00 (Пт–Сб до 03:00)</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/55 mb-0.5">Репутация</span>
+              <span class="font-medium tabular-nums">★ 5.0 Яндекс · Хорошее место 2026</span>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <span class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/55 mb-0.5">Формат зала</span>
+              <span class="font-medium">30–150 мест · Веранда · Animal-friendly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка (5 колонок): Вертикальный кадр вечернего зала с музейной экспликацией -->
+        <div class="lg:col-span-5">
+          <figure class="space-y-3">
+            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-[#24090E] border border-[#1E0B0E]/[0.12]">
+              <img
+                src="./images/bar-neon.jpg"
+                alt="Вечерний зал Пряного бара с красным неоном SPICY"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, './images/bar-neon.jpg', false)"
+              />
+            </div>
+            <figcaption class="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#1E0B0E]/65">
+              <span>[ ОТКРЫТО ЕЖЕДНЕВНО ДО 01:00 · ANIMAL FRIENDLY ]</span>
+              <span class="tabular-nums hidden sm:inline">55.7876° N, 49.1197° E</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       БЛОК 2. АТМОСФЕРНЫЙ МАНИФЕСТ С «ЖИВЫМИ ФОТО-КАПСУЛАМИ» И 3 ЦИФРАМИ
+  ===================================================================== -->
+  <section class="bg-[#24090E] text-[#F4ECE1] py-20 sm:py-28 lg:py-36 border-b border-[#F4ECE1]/[0.14]">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+      
+      <div class="text-[11px] uppercase tracking-[0.08em] text-[#F4ECE1]/65 mb-8 sm:mb-12">
+        [ УНИВЕРСИТЕТСКАЯ, 7/80 · ИСТОРИЯ И АТМОСФЕРА ]
+      </div>
+
+      <!-- Огромная редакционная цитата со встроенными крупными фото-капсулами -->
+      <blockquote class="font-editorial text-[26px] sm:text-4xl lg:text-[52px] leading-[1.45] sm:leading-[1.34] lg:leading-[1.28] tracking-[-0.01em] font-normal text-[#F4ECE1]">
+        «Мы хотели создать место, которое гудит от живых разговоров<span class="quote-pill" role="button" tabindex="0" aria-label="Открыть фото: Вечерняя атмосфера зала" onclick="openPhotoLightbox('./images/quote-1.jpg', 'Вечерняя атмосфера зала · Университетская, 7/80')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoLightbox('./images/quote-1.jpg', 'Вечерняя атмосфера зала · Университетская, 7/80');}"><img src="./images/quote-1.jpg" alt="Вечерняя атмосфера зала" onerror="handlePillFallback(this, './images/quote-1.jpg')" /></span>, где незнакомцы делят один стол и смеются на стендапе<span class="quote-pill" role="button" tabindex="0" aria-label="Открыть фото: Стендап-вечер в Пряном баре" onclick="openPhotoLightbox('./images/quote-2.jpg', 'Стендап-вечер и живой звук в Пряном баре')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoLightbox('./images/quote-2.jpg', 'Стендап-вечер и живой звук в Пряном баре');}"><img src="./images/quote-2.jpg" alt="Стендап вечер в Пряном баре" onerror="handlePillFallback(this, './images/quote-2.jpg')" /></span>, а каждый вечер заканчивается тостом с вишнёвой настойкой<span class="quote-pill" role="button" tabindex="0" aria-label="Открыть фото: Фирменная вишнёвая настойка" onclick="openPhotoLightbox('./images/quote-3.jpg', 'Фирменная вишнёвая настойка «Пьяная вишня»')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoLightbox('./images/quote-3.jpg', 'Фирменная вишнёвая настойка «Пьяная вишня»');}"><img src="./images/quote-3.jpg" alt="Фирменная вишнёвая настойка" onerror="handlePillFallback(this, './images/quote-3.jpg')" /></span> за тех, кто всё ещё здесь».
+      </blockquote>
+
+      <div class="mt-8 sm:mt-10 pb-14 sm:pb-20 border-b border-[#F4ECE1]/[0.14] flex flex-wrap items-center justify-between gap-4">
+        <cite class="not-italic text-[11px] uppercase tracking-[0.08em] text-[#F4ECE1]/75 font-medium">
+          СЕРГЕЙ И МАКСИМ, ХОЗЯЕВА «ПРЯНОГО БАРА»
+        </cite>
+        <span class="text-[11px] uppercase tracking-[0.08em] text-[#F4ECE1]/50">
+          КАЗАНЬ · ИСТОРИЧЕСКИЙ ЦЕНТР
+        </span>
+      </div>
+
+      <!-- 3 колонки с гигантскими цифрами антиквой -->
+      <div class="grid grid-cols-1 md:grid-cols-3 pt-12 sm:pt-16 gap-8 md:gap-0">
+        <div class="md:pr-10 md:border-r border-[#F4ECE1]/[0.14]">
+          <div class="font-editorial text-5xl sm:text-6xl lg:text-[74px] leading-none text-[#F4ECE1] tabular-nums mb-4">
+            5.0
+          </div>
+          <p class="text-xs sm:text-sm text-[#F4ECE1]/70 leading-relaxed max-w-xs">
+            Рейтинг на Яндекс Картах на основе 142 оценок. Официальная награда «Хорошее место 2026».
+          </p>
+        </div>
+
+        <div class="md:px-10 md:border-r border-[#F4ECE1]/[0.14]">
+          <div class="font-editorial text-5xl sm:text-6xl lg:text-[74px] leading-none text-[#F4ECE1] tabular-nums mb-4">
+            180 м
+          </div>
+          <p class="text-xs sm:text-sm text-[#F4ECE1]/70 leading-relaxed max-w-xs">
+            От метро «Площадь Тукая» в историческом центре Казани, ул. Университетская, 7/80.
+          </p>
+        </div>
+
+        <div class="md:pl-10">
+          <div class="font-editorial text-5xl sm:text-6xl lg:text-[74px] leading-none text-[#F4ECE1] tabular-nums mb-4">
+            до 01:00
+          </div>
+          <p class="text-xs sm:text-sm text-[#F4ECE1]/70 leading-relaxed max-w-xs">
+            Работаем каждый вечер (по пятницам и субботам — до 03:00). Стендап, живая гитара и DJ-сеты.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       БЛОК 3. ИНТЕРАКТИВНАЯ БАРНАЯ КАРТА И КУХНЯ (В СТИЛЕ ГАЗЕТНОЙ ПОЛОСЫ)
+  ===================================================================== -->
+  <section id="menu" class="bg-[#FAF7F2] text-[#1E0B0E] py-20 sm:py-28 lg:py-32 border-b border-[#1E0B0E]/[0.12]">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+      
+      <!-- Заголовок и пилюли фильтрации -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[#1E0B0E]/[0.12]">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.08em] text-[#9E2A2B] font-medium mb-2.5">
+            В БОКАЛАХ И НА СТОЛЕ
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] font-normal">
+            Барная карта и кухня
+          </h2>
+        </div>
+
+        <!-- Интерактивные кнопки-фильтры -->
+        <div id="menu-filters" class="flex flex-wrap items-center gap-2" role="tablist">
+          <button
+            type="button"
+            data-category="all"
+            class="menu-filter-btn px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] font-medium rounded-[999px] bg-[#24090E] text-[#F4ECE1] editorial-ease cursor-pointer"
+          >
+            Всё меню
+          </button>
+          <button
+            type="button"
+            data-category="tinctures"
+            class="menu-filter-btn px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] font-medium rounded-[999px] border border-[#1E0B0E]/20 text-[#1E0B0E] hover:border-[#1E0B0E] editorial-ease cursor-pointer"
+          >
+            Фирменные настойки
+          </button>
+          <button
+            type="button"
+            data-category="cocktails"
+            class="menu-filter-btn px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] font-medium rounded-[999px] border border-[#1E0B0E]/20 text-[#1E0B0E] hover:border-[#1E0B0E] editorial-ease cursor-pointer"
+          >
+            Коктейли
+          </button>
+          <button
+            type="button"
+            data-category="beerwine"
+            class="menu-filter-btn px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] font-medium rounded-[999px] border border-[#1E0B0E]/20 text-[#1E0B0E] hover:border-[#1E0B0E] editorial-ease cursor-pointer"
+          >
+            Пиво и вино
+          </button>
+          <button
+            type="button"
+            data-category="food"
+            class="menu-filter-btn px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] font-medium rounded-[999px] border border-[#1E0B0E]/20 text-[#1E0B0E] hover:border-[#1E0B0E] editorial-ease cursor-pointer"
+          >
+            Барная кухня
+          </button>
+        </div>
+      </div>
+
+      <!-- Двухколоночная композиция: слева газетная таблица позиций (8 колонок), справа визуал «К столу» (4 колонки) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-8 sm:pt-10 items-start">
+        
+        <!-- Табличная вёрстка строк меню -->
+        <div class="lg:col-span-8">
+          <div class="hidden sm:grid grid-cols-12 pb-3 border-b border-[#1E0B0E]/[0.16] text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/55">
+            <div class="col-span-7">Позиция и подача</div>
+            <div class="col-span-2 text-right">Объём / вес</div>
+            <div class="col-span-3 text-right">Цена и предзаказ</div>
+          </div>
+
+          <div id="menu-items-container" class="divide-y divide-[#1E0B0E]/[0.12]">
+            <!-- Строки меню рендерятся скриптом -->
+          </div>
+        </div>
+
+        <!-- Правая колонка «К столу»: 2 живые фотографии -->
+        <aside class="lg:col-span-4 space-y-8">
+          <div class="text-[11px] uppercase tracking-[0.08em] text-[#1E0B0E]/60 pb-2 border-b border-[#1E0B0E]/[0.12]">
+            К столу · Фирменная подача
+          </div>
+
+          <figure class="space-y-3">
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#24090E] border border-[#1E0B0E]/[0.12]">
+              <img
+                src="./images/drinks-cherry.jpg"
+                alt="Вишнёвый сауэр на красном бархате"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, './images/drinks-cherry.jpg', true)"
+              />
+            </div>
+            <figcaption class="space-y-1">
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#9E2A2B] font-medium">
+                АВТОРСКИЙ БАР · НАСТОЙКИ И КОКТЕЙЛИ
+              </div>
+              <div class="font-editorial text-xl sm:text-2xl font-medium text-[#1E0B0E]">
+                Вишнёвый сауэр на красном бархате
+              </div>
+              <p class="text-xs text-[#1E0B0E]/70 leading-relaxed">
+                Насыщенный баланс фирменной вишнёвой настойки, лёгкой кислинки и нежной бархатистой пенки.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="space-y-3">
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#24090E] border border-[#1E0B0E]/[0.12]">
+              <img
+                src="./images/food-bar.jpg"
+                alt="Ржаные чесночные гренки с соусом на виниловой пластинке"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, './images/food-bar.jpg', true)"
+              />
+            </div>
+            <figcaption class="space-y-1">
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#9E2A2B] font-medium">
+                К БОКАЛУ · ПОДАЧА НА ВИНИЛЕ
+              </div>
+              <div class="font-editorial text-xl sm:text-2xl font-medium text-[#1E0B0E]">
+                Ржаные чесночные гренки с соусом
+              </div>
+              <p class="text-xs text-[#1E0B0E]/70 leading-relaxed">
+                Горячие хрустящие гренки из бородинского хлеба на крафтовой бумаге с фирменным сливочно-чесночным соусом.
+              </p>
+            </figcaption>
+          </figure>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       БЛОК 4. АФИША ВЕЧЕРОВ: СТЕНДАП, ЖИВОЙ ЗВУК И DJ (СЛИВОЧНО-ЗОЛОТОЙ #E6DF8A)
+  ===================================================================== -->
+  <section id="events" class="bg-[#E6DF8A] text-[#1E0B0E] py-20 sm:py-28 border-b border-[#1E0B0E]/[0.14]">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 sm:pb-12 border-b border-[#1E0B0E]/[0.18]">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.08em] text-[#1E0B0E]/75 font-medium mb-2.5">
+            ВЕЧЕРА НА УНИВЕРСИТЕТСКОЙ
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] font-normal">
+            Афиша и живой звук
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#1E0B0E]/75 max-w-sm">
+          Бронируйте столы с хорошим обзором сцены заранее — на стендап и живые концерты посадка заполняется к 19:30.
+        </p>
+      </div>
+
+      <!-- 3 строгие горизонтальные строки с единой вертикальной сеткой на десктопе и единой колонкой на мобильном -->
+      <div class="divide-y divide-[#1E0B0E]/[0.18]">
+        
+        <!-- Событие 1 -->
+        <div class="py-7 sm:py-9 event-row-grid">
+          <div class="font-editorial text-3xl sm:text-4xl tabular-nums text-[#1E0B0E]">
+            ЧТ · 20:00
+          </div>
+          <div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1E0B0E]">
+              Открытый микрофон и Стендап в центре
+            </h3>
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-1 border border-[#1E0B0E]/25 rounded-[2px] text-[10px] uppercase tracking-[0.08em] font-medium">
+              СТЕНДАП · ОТЛИЧНЫЙ ЗВУК
+            </span>
+          </div>
+          <button
+            type="button"
+            onclick="openBookingModal('ЧТ · 20:00 — Открытый микрофон и Стендап в центре')"
+            class="event-row-btn text-xs uppercase tracking-[0.08em] font-semibold text-[#1E0B0E] hover:text-[#9E2A2B] border-b border-[#1E0B0E] hover:border-[#9E2A2B] pb-0.5 editorial-ease cursor-pointer whitespace-nowrap"
+          >
+            Забронировать стол →
+          </button>
+        </div>
+
+        <!-- Событие 2 -->
+        <div class="py-7 sm:py-9 event-row-grid">
+          <div class="font-editorial text-3xl sm:text-4xl tabular-nums text-[#1E0B0E]">
+            ПТ · 21:30
+          </div>
+          <div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1E0B0E]">
+              Рок-н-ролл и акустика под гитару
+            </h3>
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-1 border border-[#1E0B0E]/25 rounded-[2px] text-[10px] uppercase tracking-[0.08em] font-medium">
+              ЖИВАЯ МУЗЫКА
+            </span>
+          </div>
+          <button
+            type="button"
+            onclick="openBookingModal('ПТ · 21:30 — Рок-н-ролл и акустика под гитару')"
+            class="event-row-btn text-xs uppercase tracking-[0.08em] font-semibold text-[#1E0B0E] hover:text-[#9E2A2B] border-b border-[#1E0B0E] hover:border-[#9E2A2B] pb-0.5 editorial-ease cursor-pointer whitespace-nowrap"
+          >
+            Забронировать стол →
+          </button>
+        </div>
+
+        <!-- Событие 3 -->
+        <div class="py-7 sm:py-9 event-row-grid">
+          <div class="font-editorial text-3xl sm:text-4xl tabular-nums text-[#1E0B0E]">
+            СБ · 22:00
+          </div>
+          <div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1E0B0E]">
+              Ночной DJ-сет и вишнёвые настойки
+            </h3>
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-1 border border-[#1E0B0E]/25 rounded-[2px] text-[10px] uppercase tracking-[0.08em] font-medium">
+              DJ-СЕТ · ДО 03:00
+            </span>
+          </div>
+          <button
+            type="button"
+            onclick="openBookingModal('СБ · 22:00 — Ночной DJ-сет и вишнёвые настойки')"
+            class="event-row-btn text-xs uppercase tracking-[0.08em] font-semibold text-[#1E0B0E] hover:text-[#9E2A2B] border-b border-[#1E0B0E] hover:border-[#9E2A2B] pb-0.5 editorial-ease cursor-pointer whitespace-nowrap"
+          >
+            Забронировать стол →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       БЛОК 5. ИСТОРИЯ МЕСТА И РЕАЛЬНЫЕ ОТЗЫВЫ С ЯНДЕКС КАРТ (#FAF7F2)
+  ===================================================================== -->
+  <section id="about" class="bg-[#FAF7F2] text-[#1E0B0E] py-20 sm:py-28 lg:py-32">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+      
+      <!-- Редакционный блок об истории дома на Университетской, 7/80 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-14 sm:pb-20 border-b border-[#1E0B0E]/[0.12]">
+        <div class="lg:col-span-5">
+          <p class="text-[11px] uppercase tracking-[0.08em] text-[#9E2A2B] font-medium mb-3">
+            ДОМ НА УНИВЕРСИТЕТСКОЙ, 7/80
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-5xl leading-[1.08] font-normal">
+            История старой Казани и живое гостеприимство
+          </h2>
+        </div>
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-5 text-sm sm:text-base text-[#1E0B0E]/80 font-light leading-relaxed">
+          <p>
+            Бар расположен в историческом здании в двух минутах от площади Тукая. В черно-красном зале с металлическими стеллажами и коллекцией бутылок хранятся архивные фотографии старой Казани — хозяева бара Сергей и Максим с удовольствием рассказывают гостям об истории этого дома и угощают фирменной «пьяной вишней».
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/70">
+            <span class="px-2.5 py-1 bg-[#F2EDE4] border border-[#1E0B0E]/10 rounded-[2px]">Архивные фото здания</span>
+            <span class="px-2.5 py-1 bg-[#F2EDE4] border border-[#1E0B0E]/10 rounded-[2px]">Акустика для стендапа</span>
+            <span class="px-2.5 py-1 bg-[#F2EDE4] border border-[#1E0B0E]/10 rounded-[2px]">Летняя веранда</span>
+            <span class="px-2.5 py-1 bg-[#F2EDE4] border border-[#1E0B0E]/10 rounded-[2px]">Можно с собаками</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Реальные отзывы с Яндекс Карт -->
+      <div class="pt-14 sm:pt-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.08em] text-[#9E2A2B] font-medium mb-2">
+              ОТЗЫВЫ ГОСТЕЙ · ЯНДЕКС КАРТЫ
+            </p>
+            <h3 class="font-editorial text-2xl sm:text-4xl font-normal">
+              Оценка 5.0 на основе 142 мнений
+            </h3>
+          </div>
+          <a
+            href="https://yandex.ru/maps/org/pryany_bar/177111975770/?ll=49.119736%2C55.787604&z=17"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs uppercase tracking-[0.08em] font-semibold text-[#1E0B0E] hover:text-[#9E2A2B] border-b border-[#1E0B0E] hover:border-[#9E2A2B] pb-0.5 self-start sm:self-end editorial-ease"
+          >
+            Читать все 121 отзыв на Яндекс Картах (5.0 · Хорошее место 2026) ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          
+          <!-- Отзыв 1: Нина Филиных -->
+          <article class="bg-[#F2EDE4] border border-[#1E0B0E]/[0.12] rounded-[2px] p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#1E0B0E]/[0.1] text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/60">
+                <span>Яндекс Карты · 7 марта</span>
+                <span class="tabular-nums text-[#9E2A2B] font-semibold">★★★★★ 5.0</span>
+              </div>
+              <p class="text-sm text-[#1E0B0E]/85 leading-relaxed">
+                «Очень тёплая, душевная атмосфера! Бармен угостил комплиментом — фирменной «пьяной вишней», вкус потрясающий. Вечером играли рок-н-ролльные хиты под гитару, а хозяин бара Сергей лично пообщался с нами и показал исторические фотографии этого места. Обязательно вернёмся».
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#1E0B0E]/[0.1] flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#1E0B0E]">Нина Филиных</span>
+              <span class="text-[#1E0B0E]/60">Эксперт Яндекса 8 уровня</span>
+            </div>
+          </article>
+
+          <!-- Отзыв 2: ShadowRoot -->
+          <article class="bg-[#F2EDE4] border border-[#1E0B0E]/[0.12] rounded-[2px] p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#1E0B0E]/[0.1] text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/60">
+                <span>Яндекс Карты · 10 мая</span>
+                <span class="tabular-nums text-[#9E2A2B] font-semibold">★★★★★ 5.0</span>
+              </div>
+              <p class="text-sm text-[#1E0B0E]/85 leading-relaxed">
+                «Отличное сочетание вкусного ужина и стендапа. Звук настроен идеально — всё чётко слышно даже на задних рядах. Из еды брали свежую барную классику: куриные крылья, бургеры и горячие начос — всё подали быстро, официанты очень тактичные и внимательные».
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#1E0B0E]/[0.1] flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#1E0B0E]">ShadowRoot</span>
+              <span class="text-[#1E0B0E]/60">Эксперт Яндекса 4 уровня</span>
+            </div>
+          </article>
+
+          <!-- Отзыв 3: vlog ot insafa -->
+          <article class="bg-[#F2EDE4] border border-[#1E0B0E]/[0.12] rounded-[2px] p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#1E0B0E]/[0.1] text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/60">
+                <span>Яндекс Карты · 18 июня</span>
+                <span class="tabular-nums text-[#9E2A2B] font-semibold">★★★★★ 5.0</span>
+              </div>
+              <p class="text-sm text-[#1E0B0E]/85 leading-relaxed">
+                «Лучшая вишнёвая настойка в Казани, без преувеличений! Кухня тоже на уровне, всё сытно и вкусно. Отдельный респект хозяину Максиму — радушный приём, рассказал историю появления бара и подсказал, что лучше попробовать из напитков».
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#1E0B0E]/[0.1] flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#1E0B0E]">vlog ot insafa</span>
+              <span class="text-[#1E0B0E]/60">Эксперт Яндекса 7 уровня</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       БЛОК 6. КОНТАКТЫ, ИНТЕРАКТИВНАЯ КАРТА И МОНУМЕНТАЛЬНЫЙ ФУТЕР (#24090E)
+  ===================================================================== -->
+  <footer id="contacts" class="bg-[#24090E] text-[#F4ECE1] border-t border-[#F4ECE1]/[0.14]">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 pt-16 sm:pt-24 pb-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        
+        <!-- Левая колонка: Адрес, телефон, режим работы, мессенджеры -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.08em] text-[#F4ECE1]/60 mb-3">
+              КАК НАС НАЙТИ
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-normal leading-tight">
+              Ждём вас на Университетской
+            </h2>
+          </div>
+
+          <div class="space-y-6 py-6 border-y border-[#F4ECE1]/[0.14]">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#F4ECE1]/55 mb-1">Адрес в Казани</div>
+              <div class="text-base sm:text-lg font-medium">Казань, ул. Университетская, 7/80</div>
+              <div class="text-xs text-[#F4ECE1]/65 mt-1">180 м от станции метро «Площадь Тукая»</div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.08em] text-[#F4ECE1]/55 mb-1">Телефон и бронь</div>
+                <a href="tel:+79673718810" class="text-base sm:text-lg font-medium tabular-nums hover:text-[#E6DF8A] transition-colors">
+                  +7 (967) 371-88-10
+                </a>
+                <div class="text-xs text-[#F4ECE1]/65 mt-0.5">WhatsApp · Telegram</div>
+              </div>
+
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.08em] text-[#F4ECE1]/55 mb-1">Режим работы</div>
+                <div class="text-sm font-medium tabular-nums">Пн–Чт, Вс: 16:00 – 01:00</div>
+                <div class="text-xs text-[#F4ECE1]/65 mt-0.5 tabular-nums">Пт–Сб: 16:00 – 03:00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <a
+                href="https://wa.me/79673718810?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%20%D0%B2%20%D0%9F%D1%80%D1%8F%D0%BD%D0%BE%D0%BC%20%D0%B1%D0%B0%D1%80%D0%B5."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-3 px-4 bg-[#300E14] border border-[#F4ECE1]/[0.18] hover:border-[#F4ECE1] text-center text-xs uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease"
+              >
+                WhatsApp
+              </a>
+              <a
+                href="https://t.me/+79673718810"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-3 px-4 bg-[#300E14] border border-[#F4ECE1]/[0.18] hover:border-[#F4ECE1] text-center text-xs uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease"
+              >
+                Telegram
+              </a>
+            </div>
+
+            <button
+              type="button"
+              onclick="openBookingModal('Вечерний отдых в Пряном баре')"
+              class="w-full py-4 px-6 bg-[#9E2A2B] hover:bg-[#b53233] text-[#F4ECE1] text-xs uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease cursor-pointer"
+            >
+              Забронировать стол
+            </button>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Интерактивный виджет Яндекс Карт с официальным пином Пряного бара -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="flex-1 min-h-[340px] sm:min-h-[420px] bg-[#300E14] border border-[#F4ECE1]/[0.14] rounded-[2px] overflow-hidden flex flex-col">
+            <div class="px-4 sm:px-5 py-3.5 bg-[#300E14] border-b border-[#F4ECE1]/[0.14] flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.08em] z-10">
+              <span class="font-medium">ПРЯНОЙ БАР · УНИВЕРСИТЕТСКАЯ, 7/80</span>
+              <a
+                href="https://yandex.ru/maps/org/pryany_bar/177111975770/?ll=49.119736%2C55.787604&z=17"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#E6DF8A] hover:underline underline-offset-4"
+              >
+                Открыть в Яндекс Картах / Навигаторе ↗
+              </a>
+            </div>
+
+            <div class="relative flex-1 w-full overflow-hidden">
+              <iframe
+                src="https://yandex.ru/map-widget/v1/?ll=49.119736%2C55.787604&z=17&pt=49.119736%2C55.787604%2Cpm2rdm"
+                class="w-full min-h-[340px] border-0 yandex-map-crop"
+                loading="lazy"
+                title="Пряной бар на карте Казани, ул. Университетская, 7/80"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Монументальная типографическая надпись ПРЯНОЙ БАР на всю ширину экрана -->
+      <div class="mt-14 sm:mt-20 pt-8 border-t border-[#F4ECE1]/[0.14] overflow-hidden">
+        <div class="footer-wordmark text-center uppercase text-[#F4ECE1]">
+          ПРЯНОЙ БАР
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-[#F4ECE1]/[0.1] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] uppercase tracking-[0.08em] text-[#F4ECE1]/55">
+          <span>© 2026 Пряной бар · Казань</span>
+          <span>Ул. Университетская, 7/80 · 18+</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       ПЛАВАЮЩАЯ ПЛАШКА ПРЕДЗАКАЗА (ПОЯВЛЯЕТСЯ ПРИ ДОБАВЛЕНИИ ПОЗИЦИЙ ИЗ МЕНЮ)
+  ===================================================================== -->
+  <div
+    id="preorder-bar"
+    class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 z-30 hidden bg-[#24090E] text-[#F4ECE1] border border-[#F4ECE1]/25 rounded-[2px] p-4 sm:p-5 shadow-2xl sm:max-w-md"
+  >
+    <div class="flex items-center justify-between gap-4 mb-3">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.08em] text-[#E6DF8A] block">Предзаказ к столу</span>
+        <span id="preorder-summary-text" class="text-xs sm:text-sm font-medium tabular-nums">0 поз. · 0 ₽</span>
+      </div>
+      <button
+        type="button"
+        onclick="clearPreorder()"
+        class="text-[11px] uppercase tracking-[0.06em] text-[#F4ECE1]/60 hover:text-[#F4ECE1] underline underline-offset-4 cursor-pointer"
+      >
+        Очистить
+      </button>
+    </div>
+    <button
+      type="button"
+      onclick="openBookingModal('Вечерний отдых в Пряном баре', true)"
+      class="w-full py-3 px-4 bg-[#9E2A2B] hover:bg-[#b53233] text-[#F4ECE1] text-[11px] uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease cursor-pointer"
+    >
+      Оформить бронь с предзаказом
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ СТОЛА (КАСТОМНЫЕ СЕЛЕКТОРЫ + МАСКА ТЕЛЕФОНА)
+  ===================================================================== -->
+  <div
+    id="booking-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-6 bg-[#1E0B0E]/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+  >
+    <div class="bg-[#FAF7F2] text-[#1E0B0E] border border-[#1E0B0E]/20 rounded-[2px] max-w-lg w-full max-h-[92vh] overflow-y-auto overscroll-contain p-5 sm:p-8 shadow-2xl">
+      
+      <!-- Шапка модального окна -->
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#1E0B0E]/[0.12]">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.08em] text-[#9E2A2B] font-medium block mb-1">
+            Бронирование в 3 клика · Университетская, 7/80
+          </span>
+          <h3 id="booking-modal-title" class="font-editorial text-2xl sm:text-3xl font-normal text-[#1E0B0E]">
+            Забронировать стол
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          aria-label="Закрыть окно бронирования"
+          class="px-2.5 py-1.5 border border-[#1E0B0E]/20 hover:border-[#1E0B0E] text-[10px] uppercase tracking-[0.08em] rounded-[2px] cursor-pointer shrink-0"
+        >
+          Закрыть
+        </button>
+      </div>
+
+      <form id="booking-form" class="pt-5 space-y-4" novalidate>
+        
+        <!-- Повод / Мероприятие -->
+        <div>
+          <label for="booking-occasion" class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/65 mb-1.5">
+            Повод или вечер из афиши
+          </label>
+          <input
+            id="booking-occasion"
+            type="text"
+            value="Вечерний отдых в Пряном баре"
+            class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border border-[#1E0B0E]/15 focus:border-[#9E2A2B] focus:bg-white focus:outline-none text-xs sm:text-sm text-[#1E0B0E] rounded-[2px]"
+          />
+        </div>
+
+        <!-- Дата и Кастомный селектор Времени -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="booking-date" class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/65 mb-1.5">
+              Дата визита *
+            </label>
+            <input
+              id="booking-date"
+              type="date"
+              required
+              class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border border-[#1E0B0E]/15 focus:border-[#9E2A2B] focus:bg-white focus:outline-none text-xs sm:text-sm text-[#1E0B0E] tabular-nums rounded-[2px]"
+            />
+          </div>
+
+          <!-- Кастомный селектор: Время визита -->
+          <div class="relative" data-custom-select="time">
+            <label class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/65 mb-1.5">
+              Время визита
+            </label>
+            <input type="hidden" id="select-value-time" value="20:00" />
+            <button
+              type="button"
+              onclick="toggleSelectDropdown('time')"
+              class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border border-[#1E0B0E]/15 hover:border-[#1E0B0E] text-left text-xs sm:text-sm text-[#1E0B0E] tabular-nums rounded-[2px] flex items-center justify-between gap-2 cursor-pointer"
+            >
+              <span id="select-label-time">20:00</span>
+              <span class="text-[10px] text-[#1E0B0E]/60">▼</span>
+            </button>
+            <div
+              id="select-list-time"
+              class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-48 overflow-y-auto bg-white border border-[#1E0B0E] rounded-[2px] shadow-xl divide-y divide-[#F2EDE4]"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Кастомный селектор: Количество гостей -->
+        <div class="relative" data-custom-select="guests">
+          <label class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/65 mb-1.5">
+            Количество гостей
+          </label>
+          <input type="hidden" id="select-value-guests" value="2 гостя" />
+          <button
+            type="button"
+            onclick="toggleSelectDropdown('guests')"
+            class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border border-[#1E0B0E]/15 hover:border-[#1E0B0E] text-left text-xs sm:text-sm text-[#1E0B0E] rounded-[2px] flex items-center justify-between gap-2 cursor-pointer"
+          >
+            <span id="select-label-guests">2 гостя</span>
+            <span class="text-[10px] text-[#1E0B0E]/60">▼</span>
+          </button>
+          <div
+            id="select-list-guests"
+            class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-48 overflow-y-auto bg-white border border-[#1E0B0E] rounded-[2px] shadow-xl divide-y divide-[#F2EDE4]"
+          ></div>
+        </div>
+
+        <!-- Кастомный селектор: Зона посадки -->
+        <div class="relative" data-custom-select="zone">
+          <label class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/65 mb-1.5">
+            Зона посадки
+          </label>
+          <input type="hidden" id="select-value-zone" value="Основной зал с видом на сцену" />
+          <button
+            type="button"
+            onclick="toggleSelectDropdown('zone')"
+            class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border border-[#1E0B0E]/15 hover:border-[#1E0B0E] text-left text-xs sm:text-sm text-[#1E0B0E] rounded-[2px] flex items-center justify-between gap-2 cursor-pointer"
+          >
+            <span id="select-label-zone" class="truncate">Основной зал с видом на сцену</span>
+            <span class="text-[10px] text-[#1E0B0E]/60 shrink-0">▼</span>
+          </button>
+          <div
+            id="select-list-zone"
+            class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-48 overflow-y-auto bg-white border border-[#1E0B0E] rounded-[2px] shadow-xl divide-y divide-[#F2EDE4]"
+          ></div>
+        </div>
+
+        <!-- Блок предзаказа из меню (если гость добавил позиции) -->
+        <div id="modal-preorder-box" class="hidden p-3.5 bg-[#F2EDE4] border border-[#9E2A2B]/35 rounded-[2px] space-y-2">
+          <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.08em] text-[#9E2A2B] font-semibold">
+            <span>Предзаказ к столу из барной карты</span>
+            <span id="modal-preorder-total" class="tabular-nums">0 ₽</span>
+          </div>
+          <div id="modal-preorder-items" class="text-xs text-[#1E0B0E]/85 space-y-1"></div>
+        </div>
+
+        <!-- Имя и жёсткая маска телефона -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="booking-name" class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/65 mb-1.5">
+              Ваше имя *
+            </label>
+            <input
+              id="booking-name"
+              type="text"
+              required
+              placeholder="Сергей"
+              class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border border-[#1E0B0E]/15 focus:border-[#9E2A2B] focus:bg-white focus:outline-none text-xs sm:text-sm text-[#1E0B0E] rounded-[2px]"
+            />
+          </div>
+
+          <div>
+            <label for="booking-phone" class="block text-[10px] uppercase tracking-[0.08em] text-[#1E0B0E]/65 mb-1.5">
+              Телефон *
+            </label>
+            <input
+              id="booking-phone"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              required
+              placeholder="+7 (___) ___-__-__"
+              class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border border-[#1E0B0E]/15 focus:border-[#9E2A2B] focus:bg-white focus:outline-none text-xs sm:text-sm text-[#1E0B0E] tabular-nums rounded-[2px]"
+            />
+          </div>
+        </div>
+
+        <!-- Сообщение об ошибке валидации -->
+        <p id="booking-error" class="hidden text-xs text-[#9E2A2B] font-medium">
+          Пожалуйста, укажите имя, дату и корректный 11-значный номер телефона.
+        </p>
+
+        <!-- Экран подтверждения заявки с отправкой в WhatsApp бара -->
+        <div id="booking-confirmation" class="hidden p-4 bg-[#24090E] text-[#F4ECE1] rounded-[2px] space-y-3">
+          <div class="font-editorial text-xl text-[#E6DF8A]">Карточка брони сформирована</div>
+          <p id="booking-confirmation-details" class="text-xs text-[#F4ECE1]/85 leading-relaxed"></p>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <a
+              id="booking-whatsapp-btn"
+              href="https://wa.me/79673718810"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-3 px-4 bg-[#9E2A2B] hover:bg-[#b53233] text-[#F4ECE1] text-center text-[11px] uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease"
+            >
+              Отправить бронь в WhatsApp бара
+            </a>
+            <a
+              href="tel:+79673718810"
+              class="py-3 px-4 border border-[#F4ECE1]/25 text-[#F4ECE1] text-center text-[11px] uppercase tracking-[0.06em] tabular-nums rounded-[2px]"
+            >
+              Позвонить
+            </a>
+          </div>
+        </div>
+
+        <!-- Кнопка отправки формы -->
+        <div id="booking-submit-wrap" class="pt-1">
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 bg-[#24090E] hover:bg-[#9E2A2B] text-[#F4ECE1] text-xs uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease cursor-pointer"
+          >
+            Сформировать бронь стола
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ЛАЙТБОКС ПРОСМОТРА КАДРОВ ИЗ ЦИТАТЫ В ПОЛНОМ РАЗМЕРЕ
+  ===================================================================== -->
+  <div
+    id="photo-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-[#1E0B0E]/92 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="max-w-3xl w-full space-y-3">
+      <div class="flex items-center justify-between gap-4 text-[#F4ECE1]">
+        <span id="lightbox-caption" class="text-[11px] uppercase tracking-[0.08em] text-[#F4ECE1]/80"></span>
+        <button
+          type="button"
+          onclick="closePhotoLightbox()"
+          class="px-3 py-1.5 border border-[#F4ECE1]/30 hover:border-[#F4ECE1] text-[10px] uppercase tracking-[0.08em] rounded-[2px] cursor-pointer shrink-0"
+        >
+          Закрыть
+        </button>
+      </div>
+      <div class="aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-[#24090E] border border-[#F4ECE1]/20">
+        <img
+          id="lightbox-image"
+          src=""
+          alt=""
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: БЛОКИРОВКА СКРОЛЛА, МЕНЮ, ПРЕДЗАКАЗ, КАСТОМНЫЕ СЕЛЕКТОРЫ И МАСКА
+  ===================================================================== -->
+  <script>
+    /**
+     * 1. ЗАЩИТА ОТ БИТЫХ ИЗОБРАЖЕНИЙ (FALLBACK ДЛЯ ./images/*)
+     */
+    function handleImageFallback(imgEl, pathLabel, isLightBg) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      const fallback = document.createElement('div');
+      fallback.className = `w-full h-full img-fallback-box ${isLightBg ? 'img-fallback-box--light' : ''}`;
+      fallback.innerHTML = `<span>PLACEHOLDER // ${pathLabel}</span>`;
+      parent.replaceChild(fallback, imgEl);
+    }
+
+    function handlePillFallback(imgEl, pathLabel) {
+      const pillWrapper = imgEl.parentElement;
+      if (!pillWrapper) return;
+      pillWrapper.classList.add('inline-flex', 'items-center', 'justify-center', 'text-[10px]', 'uppercase', 'tracking-wider', 'text-[#F4ECE1]/65');
+      pillWrapper.textContent = pathLabel.split('/').pop();
+    }
+
+    /**
+     * 2. ЖЁСТКАЯ БЛОКИРОВКА ПРОКРУТКИ ФОНА (С СОХРАНЕНИЕМ ПОЗИЦИИ SCROLLY)
+     */
+    let savedScrollY = 0;
+    let bodyLocked = false;
+
+    function lockPageScroll() {
+      if (bodyLocked) return;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      bodyLocked = true;
+    }
+
+    function unlockPageScroll() {
+      if (!bodyLocked) return;
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      window.scrollTo(0, savedScrollY);
+      bodyLocked = false;
+    }
+
+    /**
+     * 3. ПОЛНОЭКРАННОЕ МОБИЛЬНОЕ МЕНЮ
+     */
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+    function toggleMobileDrawer(open) {
+      if (open) {
+        mobileDrawer.classList.remove('hidden');
+        mobileDrawer.classList.add('flex');
+        lockPageScroll();
+      } else {
+        mobileDrawer.classList.add('hidden');
+        mobileDrawer.classList.remove('flex');
+        unlockPageScroll();
+      }
+    }
+
+    function mobileNavigate(sectionId, menuCategory) {
+      toggleMobileDrawer(false);
+      setTimeout(() => {
+        if (menuCategory) {
+          setMenuCategory(menuCategory);
+        }
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
+
+    function filterMenuAndScroll(category) {
+      setMenuCategory(category);
+    }
+
+    /**
+     * 4. БАРНАЯ КАРТА, КУХНЯ И ИНТЕРАКТИВНЫЙ ПРЕДЗАКАЗ К СТОЛУ
+     */
+    const MENU_DATA = [
+      // Фирменные настойки
+      {
+        id: 'tinc-cherry',
+        category: 'tinctures',
+        categoryLabel: 'Фирменная настойка',
+        title: 'Вишнёвая настойка («Пьяная вишня»)',
+        desc: 'Фирменный рецепт бара, подаётся с пряной вишней',
+        volume: '50 мл',
+        price: 250
+      },
+      {
+        id: 'tinc-sea-buckthorn',
+        category: 'tinctures',
+        categoryLabel: 'Фирменная настойка',
+        title: 'Пряный облепиховый спотыкач',
+        desc: 'Тёплая ягодная настойка со специями и мёдом',
+        volume: '50 мл',
+        price: 250
+      },
+      {
+        id: 'tinc-horseradish',
+        category: 'tinctures',
+        categoryLabel: 'Фирменная настойка',
+        title: 'Хреновуха на крафтовом дистилляте',
+        desc: 'Бодрящая классика с корнем хрена и лимоном',
+        volume: '50 мл',
+        price: 250
+      },
+      {
+        id: 'tinc-set',
+        category: 'tinctures',
+        categoryLabel: 'Дегустация',
+        title: 'Дегустационный сет настоек (4 вкуса)',
+        desc: 'Вишня, облепиха, пряная груша и хреновуха',
+        volume: '4 × 50 мл',
+        price: 890
+      },
+      // Классические коктейли
+      {
+        id: 'cock-aperol',
+        category: 'cocktails',
+        categoryLabel: 'Коктейль',
+        title: 'Апероль Шприц',
+        desc: 'Классика итальянского аперитива, игристое, апельсин',
+        volume: '300 мл',
+        price: 540
+      },
+      {
+        id: 'cock-collins',
+        category: 'cocktails',
+        categoryLabel: 'Коктейль',
+        title: 'Том Коллинз',
+        desc: 'Освежающий коктейль на джине с балансом кислого и сладкого',
+        volume: '300 мл',
+        price: 540
+      },
+      {
+        id: 'cock-robroy',
+        category: 'cocktails',
+        categoryLabel: 'Коктейль',
+        title: 'Роб Рой',
+        desc: 'Выбор ценителей классики: шотландский виски и красный вермут',
+        volume: '120 мл',
+        price: 540
+      },
+      // Пиво и вино
+      {
+        id: 'bw-craft',
+        category: 'beerwine',
+        categoryLabel: 'На кранах',
+        title: 'Крафтовое и разливное пиво (в ассортименте)',
+        desc: 'Светлое, пшеничное, стаут и IPA на кранах',
+        volume: '500 мл',
+        price: 420
+      },
+      {
+        id: 'bw-wine',
+        category: 'beerwine',
+        categoryLabel: 'Вино',
+        title: 'Вино по бокалам (красное / белое / игристое)',
+        desc: 'Подборка сухих и полусухих вин',
+        volume: '150 мл',
+        price: 450
+      },
+      // Барная кухня
+      {
+        id: 'food-croutons',
+        category: 'food',
+        categoryLabel: 'Барная кухня',
+        title: 'Ржаные чесночные гренки на виниле',
+        desc: 'Бородинский хлеб, чесночное масло, сливочный соус',
+        volume: '200 г',
+        price: 320
+      },
+      {
+        id: 'food-soup',
+        category: 'food',
+        categoryLabel: 'Барная кухня',
+        title: 'Домашний куриный суп с гренками и зеленью',
+        desc: 'Наваристый бульон, филе, зелень, подаётся с гренками',
+        volume: '300 г',
+        price: 390
+      },
+      {
+        id: 'food-caesar',
+        category: 'food',
+        categoryLabel: 'Барная кухня',
+        title: 'Классический салат «Цезарь» с курицей и перепелиным яйцом',
+        desc: 'Романо, куриное филе гриль, пармезан, соус «Цезарь»',
+        volume: '250 г',
+        price: 470
+      },
+      {
+        id: 'food-wings',
+        category: 'food',
+        categoryLabel: 'Барная кухня',
+        title: 'Фирменные куриные крылья в пряной глазури',
+        desc: 'Подаются с соусом блю-чиз и сельдереем',
+        volume: '300 г',
+        price: 490
+      },
+      {
+        id: 'food-burger',
+        category: 'food',
+        categoryLabel: 'Барная кухня',
+        title: 'Сочный барный бургер с мраморной говядиной',
+        desc: 'Булочка бриошь, чеддер, маринованный огурец, картофель',
+        volume: '350 г',
+        price: 620
+      },
+      {
+        id: 'food-nachos',
+        category: 'food',
+        categoryLabel: 'Барная кухня',
+        title: 'Горячие начос с сыром и сальсой',
+        desc: 'Кукурузные чипсы, халапеньо, гуакамоле',
+        volume: '250 г',
+        price: 450
+      }
+    ];
+
+    let activeMenuCategory = 'all';
+    const preorderCart = new Map(); // id -> quantity
+
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function setMenuCategory(category) {
+      activeMenuCategory = category;
+      document.querySelectorAll('.menu-filter-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-category') === category;
+        if (isCurrent) {
+          btn.className = 'menu-filter-btn px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] font-medium rounded-[999px] bg-[#24090E] text-[#F4ECE1] editorial-ease cursor-pointer';
+        } else {
+          btn.className = 'menu-filter-btn px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] font-medium rounded-[999px] border border-[#1E0B0E]/20 text-[#1E0B0E] hover:border-[#1E0B0E] editorial-ease cursor-pointer';
+        }
+      });
+      renderMenuRows();
+    }
+
+    function addToPreorder(itemId) {
+      const current = preorderCart.get(itemId) || 0;
+      preorderCart.set(itemId, current + 1);
+      renderMenuRows();
+      updatePreorderBar();
+    }
+
+    function decrementPreorder(itemId) {
+      const current = preorderCart.get(itemId) || 0;
+      if (current <= 1) {
+        preorderCart.delete(itemId);
+      } else {
+        preorderCart.set(itemId, current - 1);
+      }
+      renderMenuRows();
+      updatePreorderBar();
+    }
+
+    function clearPreorder() {
+      preorderCart.clear();
+      renderMenuRows();
+      updatePreorderBar();
+    }
+
+    function updatePreorderBar() {
+      const bar = document.getElementById('preorder-bar');
+      const summaryText = document.getElementById('preorder-summary-text');
+
+      let totalCount = 0;
+      let totalSum = 0;
+
+      preorderCart.forEach((qty, id) => {
+        const item = MENU_DATA.find((m) => m.id === id);
+        if (item) {
+          totalCount += qty;
+          totalSum += item.price * qty;
+        }
+      });
+
+      if (totalCount === 0) {
+        bar.classList.add('hidden');
+      } else {
+        summaryText.textContent = `${totalCount} поз. · ${formatPrice(totalSum)}`;
+        bar.classList.remove('hidden');
+      }
+    }
+
+    function renderMenuRows() {
+      const container = document.getElementById('menu-items-container');
+      const items = activeMenuCategory === 'all'
+        ? MENU_DATA
+        : MENU_DATA.filter((item) => item.category === activeMenuCategory);
+
+      container.innerHTML = items.map((item) => {
+        const qty = preorderCart.get(item.id) || 0;
+
+        const actionControl = qty === 0
+          ? `<button
+               type="button"
+               onclick="addToPreorder('${item.id}')"
+               class="px-2.5 py-1 border border-[#1E0B0E]/25 hover:border-[#9E2A2B] hover:bg-[#9E2A2B] hover:text-[#F4ECE1] text-[10px] uppercase tracking-[0.08em] font-medium rounded-[2px] editorial-ease cursor-pointer whitespace-nowrap"
+             >
+               + В предзаказ
+             </button>`
+          : `<div class="inline-flex items-center border border-[#24090E] rounded-[2px] overflow-hidden text-xs tabular-nums">
+               <button type="button" onclick="decrementPreorder('${item.id}')" class="px-2 py-0.5 bg-[#F2EDE4] hover:bg-[#24090E] hover:text-[#F4ECE1] cursor-pointer">−</button>
+               <span class="px-2 py-0.5 font-semibold bg-white">${qty}</span>
+               <button type="button" onclick="addToPreorder('${item.id}')" class="px-2 py-0.5 bg-[#F2EDE4] hover:bg-[#24090E] hover:text-[#F4ECE1] cursor-pointer">+</button>
+             </div>`;
+
+        return `
+          <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-4 items-center">
+            <div class="sm:col-span-7 min-w-0">
+              <div class="text-[10px] uppercase tracking-[0.08em] text-[#9E2A2B] mb-0.5">${item.categoryLabel}</div>
+              <div class="font-editorial text-xl sm:text-2xl font-medium text-[#1E0B0E] leading-snug">${item.title}</div>
+              <div class="text-xs text-[#1E0B0E]/70 mt-0.5 leading-relaxed">${item.desc}</div>
+            </div>
+
+            <div class="hidden sm:flex sm:col-span-2 justify-end items-center text-xs text-[#1E0B0E]/65 tabular-nums">
+              <span>${item.volume}</span>
+            </div>
+
+            <div class="sm:col-span-3 flex items-center justify-between sm:justify-end gap-2 sm:gap-3 pt-1.5 sm:pt-0">
+              <div class="flex items-baseline gap-2">
+                <span class="font-editorial text-xl sm:text-2xl font-semibold text-[#1E0B0E] tabular-nums whitespace-nowrap">
+                  ${formatPrice(item.price)}
+                </span>
+                <span class="sm:hidden text-[11px] text-[#1E0B0E]/60 tabular-nums whitespace-nowrap">· ${item.volume}</span>
+              </div>
+              ${actionControl}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 5. КАСТОМНЫЕ ВЫПАДАЮЩИЕ СПИСКИ (CUSTOM SELECT) В МОДАЛЬНОМ ОКНЕ БРОНИРОВАНИЯ
+     */
+    const SELECT_OPTIONS = {
+      guests: [
+        '2 гостя',
+        '3–4 гостя',
+        'Компания 5–8 гостей',
+        'Банкет / стендап-компания 8+'
+      ],
+      zone: [
+        'Основной зал с видом на сцену',
+        'Уютный столик у стеллажей',
+        'За контактной барной стойкой',
+        'Летняя веранда'
+      ],
+      time: [
+        '18:00',
+        '19:00',
+        '20:00',
+        '21:00',
+        '22:00',
+        '23:30'
+      ]
+    };
+
+    function initCustomSelects() {
+      Object.keys(SELECT_OPTIONS).forEach((key) => {
+        renderSelectOptions(key);
+      });
+    }
+
+    function renderSelectOptions(key) {
+      const listEl = document.getElementById(`select-list-${key}`);
+      const currentVal = document.getElementById(`select-value-${key}`).value;
+      if (!listEl) return;
+
+      listEl.innerHTML = SELECT_OPTIONS[key].map((opt) => {
+        const selected = opt === currentVal;
+        return `
+          <button
+            type="button"
+            onclick="chooseSelectOption('${key}', '${opt.replace(/'/g, "\\'")}')"
+            class="w-full px-3.5 py-2.5 text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+              selected ? 'bg-[#24090E] text-[#F4ECE1] font-medium' : 'bg-white text-[#1E0B0E] hover:bg-[#F2EDE4]'
+            }"
+          >
+            <span class="truncate">${opt}</span>
+            ${selected ? '<span class="text-xs shrink-0">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleSelectDropdown(key) {
+      const targetList = document.getElementById(`select-list-${key}`);
+      const wasHidden = targetList.classList.contains('hidden');
+
+      closeAllSelectDropdowns();
+
+      if (wasHidden) {
+        targetList.classList.remove('hidden');
+      }
+    }
+
+    function closeAllSelectDropdowns() {
+      Object.keys(SELECT_OPTIONS).forEach((key) => {
+        document.getElementById(`select-list-${key}`)?.classList.add('hidden');
+      });
+    }
+
+    function chooseSelectOption(key, value) {
+      document.getElementById(`select-value-${key}`).value = value;
+      document.getElementById(`select-label-${key}`).textContent = value;
+      renderSelectOptions(key);
+      closeAllSelectDropdowns();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-custom-select]')) {
+        closeAllSelectDropdowns();
+      }
+    });
+
+    /**
+     * 6. ЖЁСТКАЯ МАСКА ТЕЛЕФОНА: +7 (___) ___-__-__
+     */
+    function formatPhoneMask(rawValue) {
+      let digits = rawValue.replace(/\D/g, '');
+      if (!digits) return '';
+
+      if (digits[0] === '8') {
+        digits = '7' + digits.slice(1);
+      } else if (digits[0] === '9') {
+        digits = '7' + digits;
+      } else if (digits[0] !== '7') {
+        digits = '7' + digits;
+      }
+
+      digits = digits.slice(0, 11);
+
+      let formatted = '+7';
+      if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+      if (digits.length > 4) formatted += ') ' + digits.slice(4, 7);
+      if (digits.length > 7) formatted += '-' + digits.slice(7, 9);
+      if (digits.length > 9) formatted += '-' + digits.slice(9, 11);
+      return formatted;
+    }
+
+    function bindStrictPhoneMask(input) {
+      if (!input) return;
+
+      input.addEventListener('focus', () => {
+        if (!input.value) input.value = '+7 (';
+      });
+
+      input.addEventListener('blur', () => {
+        const digits = input.value.replace(/\D/g, '');
+        if (digits.length <= 1) input.value = '';
+      });
+
+      input.addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/\D/g, '');
+        if (digits.length === 0) {
+          e.target.value = '';
+          return;
+        }
+        e.target.value = formatPhoneMask(e.target.value);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        const navKeys = ['Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End'];
+        if (navKeys.includes(e.key) || e.ctrlKey || e.metaKey) return;
+
+        if (e.key === 'Backspace') {
+          if (input.selectionStart === input.selectionEnd && input.selectionStart === input.value.length) {
+            e.preventDefault();
+            const digits = input.value.replace(/\D/g, '');
+            if (digits.length <= 1) {
+              input.value = '';
+            } else {
+              const nextDigits = digits.slice(0, -1);
+              input.value = nextDigits.length === 1 ? '+7 (' : formatPhoneMask(nextDigits);
+            }
+          }
+          return;
+        }
+
+        if (!/^\d$/.test(e.key)) {
+          e.preventDefault();
+        }
+      });
+    }
+
+    /**
+     * 7. МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ И ОТПРАВКА В WHATSAPP БАРА
+     */
+    const bookingModal = document.getElementById('booking-modal');
+
+    function getPreorderSummary() {
+      const items = [];
+      let total = 0;
+      preorderCart.forEach((qty, id) => {
+        const menuItem = MENU_DATA.find((m) => m.id === id);
+        if (menuItem) {
+          const lineSum = menuItem.price * qty;
+          total += lineSum;
+          items.push({
+            title: menuItem.title,
+            qty: qty,
+            lineSum: lineSum
+          });
+        }
+      });
+      return { items, total };
+    }
+
+    function openBookingModal(occasionTitle, includePreorder = false) {
+      const occasionInput = document.getElementById('booking-occasion');
+      const dateInput = document.getElementById('booking-date');
+      const errorEl = document.getElementById('booking-error');
+      const confirmBox = document.getElementById('booking-confirmation');
+      const submitWrap = document.getElementById('booking-submit-wrap');
+      const preorderBox = document.getElementById('modal-preorder-box');
+
+      if (occasionTitle) {
+        occasionInput.value = occasionTitle;
+      }
+
+      if (!dateInput.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      errorEl.classList.add('hidden');
+      confirmBox.classList.add('hidden');
+      submitWrap.classList.remove('hidden');
+      closeAllSelectDropdowns();
+
+      // Показываем предзаказ, если он собран в барной карте
+      const preorder = getPreorderSummary();
+      if (preorder.items.length > 0 && (includePreorder || preorderCart.size > 0)) {
+        document.getElementById('modal-preorder-total').textContent = formatPrice(preorder.total);
+        document.getElementById('modal-preorder-items').innerHTML = preorder.items
+          .map((i) => `<div>• ${i.title} × ${i.qty} — ${formatPrice(i.lineSum)}</div>`)
+          .join('');
+        preorderBox.classList.remove('hidden');
+      } else {
+        preorderBox.classList.add('hidden');
+      }
+
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+      lockPageScroll();
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+      closeAllSelectDropdowns();
+      unlockPageScroll();
+    }
+
+    const photoLightbox = document.getElementById('photo-lightbox');
+
+    function openPhotoLightbox(src, caption) {
+      const imgEl = document.getElementById('lightbox-image');
+      const capEl = document.getElementById('lightbox-caption');
+      imgEl.src = src;
+      imgEl.alt = caption;
+      capEl.textContent = caption;
+      photoLightbox.classList.remove('hidden');
+      photoLightbox.classList.add('flex');
+      lockPageScroll();
+    }
+
+    function closePhotoLightbox() {
+      photoLightbox.classList.add('hidden');
+      photoLightbox.classList.remove('flex');
+      unlockPageScroll();
+    }
+
+    photoLightbox.addEventListener('click', (e) => {
+      if (e.target === photoLightbox) closePhotoLightbox();
+    });
+
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!photoLightbox.classList.contains('hidden')) {
+          closePhotoLightbox();
+        }
+        if (!mobileDrawer.classList.contains('hidden')) {
+          toggleMobileDrawer(false);
+        }
+        if (!bookingModal.classList.contains('hidden')) {
+          closeBookingModal();
+        }
+      }
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const occasion = document.getElementById('booking-occasion').value.trim() || 'Вечерний отдых в Пряном баре';
+      const dateRaw = document.getElementById('booking-date').value;
+      const time = document.getElementById('select-value-time').value;
+      const guests = document.getElementById('select-value-guests').value;
+      const zone = document.getElementById('select-value-zone').value;
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const errorEl = document.getElementById('booking-error');
+
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (!name || !dateRaw || phoneDigits.length !== 11) {
+        errorEl.textContent = phoneDigits.length !== 11
+          ? 'Введите корректный 11-значный номер телефона в формате +7 (___) ___-__-__.'
+          : 'Пожалуйста, укажите дату визита и ваше имя.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+
+      const formattedDate = dateRaw.split('-').reverse().join('.');
+      const preorder = getPreorderSummary();
+
+      const detailsLines = [
+        `Повод: ${occasion}`,
+        `Дата и время: ${formattedDate} в ${time}`,
+        `Гости: ${guests} · ${zone}`,
+        `Контакт: ${name}, ${phone}`
+      ];
+
+      if (preorder.items.length > 0) {
+        detailsLines.push(`Предзаказ (${formatPrice(preorder.total)}): ${preorder.items.map((i) => `${i.title} × ${i.qty}`).join(', ')}`);
+      }
+
+      document.getElementById('booking-confirmation-details').textContent = detailsLines.join(' | ');
+
+      const waText = [
+        'Здравствуйте, Пряной бар! Бронь стола с сайта:',
+        `• Повод: ${occasion}`,
+        `• Дата и время: ${formattedDate} в ${time}`,
+        `• Количество гостей: ${guests}`,
+        `• Зона посадки: ${zone}`,
+        `• Имя: ${name}`,
+        `• Телефон: ${phone}`,
+        preorder.items.length > 0
+          ? `• Предзаказ к столу (${formatPrice(preorder.total)}):\n  ` + preorder.items.map((i) => `${i.title} × ${i.qty} (${formatPrice(i.lineSum)})`).join('\n  ')
+          : null
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('booking-whatsapp-btn').href = `https://wa.me/79673718810?text=${encodeURIComponent(waText)}`;
+      document.getElementById('booking-submit-wrap').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+    });
+
+    /**
+     * 8. ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.menu-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setMenuCategory(btn.getAttribute('data-category'));
+        });
+      });
+
+      bindStrictPhoneMask(document.getElementById('booking-phone'));
+      initCustomSelects();
+      renderMenuRows();
+    });
+  </script>
+</body>
+</html>
